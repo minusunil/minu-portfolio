@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import { buildTitle } from "../utils/seo";
+
+const seo = {
+  title: buildTitle("Projects"),
+  description:
+    "Selected projects showcasing Minu Nediyapalackal Sunil’s work across full-stack development, automation, and AI-driven solutions.",
+};
+---
+
+<Layout {...seo}>
+  <section class="projects-section">
+    <h1>Projects</h1>
+    <p class="intro">
+      A selection of projects showcasing my experience in full-stack development,
+      automation, and AI-driven solutions.
+    </p>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+
+  .projects-section {
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.6rem 1.6rem 1.8rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: #0f172a;
+  }
+
+  .intro {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin-bottom: 1rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  @media (min-width: 900px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .projects-section {
+      padding: 1.3rem 1.2rem 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { buildTitle } from "../utils/seo";
+
+const seo = {
+  title: buildTitle("About"),
+  description:
+    "Learn more about Minu Nediyapalackal Sunil – Software Developer with experience in full-stack engineering, AI, and cloud.",
+};
+---
+
+<Layout {...seo}>
+  <section class="about-section">
+    <h1>About</h1>
+    <p class="lead">
+      I am a Software Developer with over three years of experience building
+      full-stack, data-driven, and AI-assisted applications across insurance,
+      public sector, and security domains.
+    </p>
+
+    <section class="section">
+      <h2>Background</h2>
+      <p>
+        I recently completed my Master of Information Technology Management at
+        Deakin University, and previously earned a Bachelor of Computer Science
+        Engineering from APJ Abdul Kalam Technological University.
+      </p>
+      <p>
+        Professionally, I have worked as a IT Business Analyst at JLT Public Sector
+        in Melbourne and as a Software Engineer at Bourntec Solutions in
+        India, designing and building applications that automate workflows,
+        improve data quality, and surface meaningful insights.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Technical focus</h2>
+      <ul>
+        <li>TypeScript, JavaScript, Angular, Astro</li>
+        <li>Python, Flask, FastAPI, Node.js</li>
+        <li>SQL, MySQL, Elasticsearch</li>
+        <li>Docker, Jenkins, Azure, CI/CD</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>How I work</h2>
+      <p>
+        I enjoy collaborating closely with product and business stakeholders to
+        understand real problems, then designing simple, reliable technical
+        solutions. I care about clean code, observability, and building things
+        that are easy to maintain and extend.
+      </p>
+    </section>
+  </section>
+</Layout>
+
+<style>
+  .about-section {
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.6rem 1.6rem 1.8rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    color: #0f172a;
+  }
+
+  .lead {
+    font-size: 1rem;
+    color: #374151;
+    line-height: 1.7;
+  }
+
+  .section {
+    margin-top: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    color: #111827;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li {
+    margin-bottom: 0.2rem;
+  }
+
+  @media (max-width: 640px) {
+    .about-section {
+      padding: 1.3rem 1.2rem 1.5rem;
+    }
+  }
+</style>

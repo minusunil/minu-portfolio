@@ -1,0 +1,87 @@
+---
+import type { Project } from "../data/projects";
+
+const { project } = Astro.props as { project: Project };
+
+// gradient backgrounds
+const gradients = [
+  "linear-gradient(135deg,#ff416c,#ff9966)",
+  "linear-gradient(135deg,#7f00ff,#e100ff)",
+  "linear-gradient(135deg,#00b09b,#96c93d)",
+  "linear-gradient(135deg,#a18cd1,#0fd3ff)"
+];
+
+const index =
+  project.slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0) %
+  gradients.length;
+
+const bg = gradients[index];
+---
+
+<article class="project-card" style={`background:${bg}`}>
+  <div class="project-content">
+    <p class="project-small">{project.description}</p>
+    <h3 class="project-title">{project.title}</h3>
+  </div>
+
+  <div class="project-footer">
+    {project.timeframe && <p class="project-time">{project.timeframe}</p>}
+    <a href={`/projects/${project.slug}`} class="view-btn">View</a>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    border-radius: 1rem;
+    padding: 1.3rem 1.6rem;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 170px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .project-title {
+    margin: 0.4rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .project-small {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .view-btn {
+    background: #ffffff;
+    color: #111827;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .view-btn:hover {
+    opacity: 0.92;
+  }
+</style>

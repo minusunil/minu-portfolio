@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { buildTitle } from "../utils/seo";
+
+const seo = {
+  title: buildTitle("Contact"),
+  description: "Contact information for Minu Nediyapalackal Sunil.",
+};
+---
+
+<Layout {...seo}>
+  <section class="contact-section">
+    <h1>Contact</h1>
+    <p class="intro">
+      I’m always happy to connect about software engineering, AI-driven products,
+      or opportunities to collaborate.
+    </p>
+
+    <ul class="contact-list">
+
+      <!-- Email -->
+      <li>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="1.8" stroke="#2563eb">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5A2.25 2.25 0 012.25 17.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0L12 12 2.25 6.75" />
+        </svg>
+        <a href="mailto:minunsunil@gmail.com">minunsunil@gmail.com</a>
+      </li>
+
+      <!-- Phone -->
+      <li>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke="#2563eb" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M7.5 3h9A1.5 1.5 0 0118 4.5v15A1.5 1.5 0 0116.5 21h-9A1.5 1.5 0 016 19.5v-15A1.5 1.5 0 017.5 3zM9 18h6" />
+        </svg>
+        +61 491 698 731
+      </li>
+
+      <!-- GitHub -->
+      <li>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.303 3.492.998.108-.776.418-1.303.76-1.602-2.665-.3-5.467-1.336-5.467-5.93 0-1.31.468-2.382 1.236-3.221-.124-.303-.536-1.524.116-3.176 0 0 1.009-.322 3.3 1.23a11.48 11.48 0 013.003-.404c1.02.005 2.047.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.652.241 2.873.12 3.176.77.839 1.235 1.911 1.235 3.221 0 4.609-2.807 5.626-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.824.576C20.565 22.093 24 17.596 24 12.297 24 5.67 18.627.297 12 .297z" />
+        </svg>
+        <a href="https://github.com/minusunil" target="_blank">github.com/minusunil</a>
+      </li>
+
+      <!-- LinkedIn -->
+      <li>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 448 512" fill="#2563eb">
+          <path
+            d="M100.28 448H7.4V148.9h92.88zm-46.44-341a53.67 53.67 0 1 1 
+            53.67-53.66 53.67 53.67 0 0 1-53.67 53.66zM447.9 
+            448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 
+            0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 
+            42.69-48.3 87.88-48.3 94 0 111.3 61.9 111.3 142.3V448z"
+          />
+        </svg>
+        <a href="https://www.linkedin.com/in/minu-n-sunil" target="_blank">
+          linkedin.com/in/minu-n-sunil
+        </a>
+      </li>
+
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .contact-section {
+    background: #f9fafb;
+    border-radius: 1rem;
+    padding: 1.6rem 1.6rem 1.8rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: #0f172a;
+  }
+
+  .intro {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin-bottom: 1rem;
+  }
+
+  .contact-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    color: #111827;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .contact-section {
+      padding: 1.3rem 1.2rem 1.5rem;
+    }
+  }
+</style>

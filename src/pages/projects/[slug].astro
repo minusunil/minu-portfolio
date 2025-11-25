@@ -1,0 +1,157 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { projects } from "../../data/projects";
+import { buildTitle } from "../../utils/seo";
+import type { SEO } from "../../utils/seo";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const project = projects.find((p) => p.slug === slug);
+
+if (!project) {
+  throw new Error(`Project not found for slug: ${slug}`);
+}
+
+const seo: SEO = {
+  title: buildTitle(project.title),
+  description: project.description,
+};
+---
+
+<Layout {...seo}>
+  <article class="project-detail">
+    <a href="/projects" class="back-link">← Back to all projects</a>
+
+    <header class="header">
+      <h1>{project.title}</h1>
+      <p class="role">{project.role}</p>
+      {project.timeframe && <p class="timeframe">{project.timeframe}</p>}
+    </header>
+
+    <section class="section">
+      <h2>What is this project?</h2>
+      <p>{project.what}</p>
+    </section>
+
+    <section class="section">
+      <h2>What I worked on</h2>
+      <p>{project.work}</p>
+    </section>
+
+    <section class="section">
+      <h2>Result / Impact</h2>
+      <p>{project.result}</p>
+    </section>
+
+    <section class="section">
+      <h2>Tech Stack</h2>
+      <ul>
+        {project.tech.map((t) => <li>{t}</li>)}
+      </ul>
+    </section>
+
+    {(project.repo || project.demo) && (
+      <section class="section">
+        <h2>Links</h2>
+        <div class="links">
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              Repository
+            </a>
+          )}
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer">
+              Live demo
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+  </article>
+</Layout>
+
+<style>
+  .project-detail {
+    max-width: 760px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+    text-decoration: none;
+    color: #64748b;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .header h1 {
+    font-size: 1.9rem;
+    margin: 0 0 0.3rem;
+    color: #0f172a;
+  }
+
+  .role {
+    font-size: 0.98rem;
+    color: #475569;
+    margin: 0;
+  }
+
+  .timeframe {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-top: 0.15rem;
+  }
+
+  .section {
+    margin-top: 1.6rem;
+  }
+
+  .section h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+    color: #111827;
+  }
+
+  .section p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #1f2933;
+  }
+
+  .section ul {
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+
+  .section li {
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+  }
+
+  .links a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #1d4ed8;
+    font-weight: 500;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>
